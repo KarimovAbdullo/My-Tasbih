@@ -1,0 +1,103 @@
+{
+  "common": {
+    "ok": "OK",
+    "cancel": "Отмена",
+    "clear": "Сброс",
+    "confirm": "Подтвердить",
+    "sound": "Звук",
+    "vibration": "Вибрация",
+    "title": "Заголовок",
+    "subtitle": "Подзаголовок"
+  },
+  "tabs": {
+    "home": "Главная",
+    "tasbeh": "Тасбих",
+    "stats": "Статистика",
+    "profile": "Профиль"
+  },
+  "home": {
+    "changeMode": "Режим",
+    "classic": "Классика",
+    "pro": "Про",
+    "notifications": "Уведомления",
+    "noNotificationItems": "Нет напоминаний",
+    "tapToAddNotification": "Нажмите чтобы добавить тему и время",
+    "editBanner": "Редактировать баннер",
+    "bannerTitlePlaceholder": "Заголовок баннера",
+    "bannerSubtitlePlaceholder": "Подзаголовок баннера",
+    "donateTitle": "Поддержать приложение",
+    "donateMessage": "Если хотите поддержать приложение и разработчика переведите сумму на карту из био в WhatsApp. Спасибо.",
+    "goForDonate": "К донату",
+    "features": {
+      "dua": "Дуа",
+      "donate": "Донат"
+    },
+    "banner": {
+      "1": {
+        "title": "Начните счет\nтасбиха",
+        "subtitle": "Поминайте Аллаха каждый день"
+      },
+      "2": {
+        "title": "Ежедневное\nнапоминание дуа",
+        "subtitle": "Оставайтесь в зикре"
+      },
+      "3": {
+        "title": "История тасбиха\nза каждый день",
+        "subtitle": "Не пропускайте намаз"
+      }
+    },
+    "emptyFields": "Пустые поля",
+    "emptyFieldsMessage": "Введите заголовок и подзаголовок."
+  },
+  "profile": {
+    "header": "Профиль и настройки",
+    "language": "Язык",
+    "sound": "Звук",
+    "vibration": "Вибрация",
+    "supportTitle": "Поддержать приложение",
+    "supportMessage": "Вы можете сделать донат. Спасибо.",
+    "goDonate": "К донату",
+    "clearHistory": "Очистить историю",
+    "clearHistoryTitle": "Очистить всю историю",
+    "clearHistoryMessage": "История тасбиха и статистики будет удалена. Продолжить?",
+    "langUz": "УЗ",
+    "langEn": "EN",
+    "langRu": "RU"
+  },
+  "tasbeh": {
+    "enterDhikr": "Введите зикр",
+    "dhikrPlaceholder": "напр. СубханАллах",
+    "enterCount": "Введите число",
+    "countPlaceholder": "напр. 100",
+    "enableSignal": "Сигнал",
+    "signalEvery": "Сигнал каждые (счет)",
+    "last10": "Последние 10 записей",
+    "start": "Старт",
+    "confirm": "Подтвердить",
+    "vibrate": "Вибрация",
+    "sound": "Звук",
+    "clear": "Сброс"
+  },
+  "stats": {
+    "header": "Статистика",
+    "today": "Сегодня",
+    "empty1": "Пока нет статистики зикра.",
+    "empty2": "Откройте тасбих и нажимайте для учета."
+  },
+  "notifications": {
+    "enterDhikr": "Введите зикр",
+    "timePlaceholder": "ЧЧ:ММ",
+    "repeat": "Повтор",
+    "maxItems": "Максимум 10 напоминаний",
+    "everyMin": "Каждые {{count}} мин",
+    "interval1": "1 мин",
+    "interval4": "4 мин",
+    "interval10": "10 мин",
+    "interval30": "30 мин",
+    "interval60": "1 час",
+    "reminderTitle": "Напоминание зикра"
+  },
+  "errors": {
+    "whatsapp": "Не удалось открыть WhatsApp или ссылку."
+  }
+}

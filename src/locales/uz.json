@@ -1,0 +1,103 @@
+{
+  "common": {
+    "ok": "OK",
+    "cancel": "Bekor qilish",
+    "clear": "Tozalash",
+    "confirm": "Tasdiqlash",
+    "sound": "Ovoz",
+    "vibration": "Tebranish",
+    "title": "Sarlavha",
+    "subtitle": "Taglavha"
+  },
+  "tabs": {
+    "home": "Bosh sahifa",
+    "tasbeh": "Tasbeh",
+    "stats": "Statistika",
+    "profile": "Profil"
+  },
+  "home": {
+    "changeMode": "Rejimni almashtirish",
+    "classic": "Klassik",
+    "pro": "Pro",
+    "notifications": "Bildirishnomalar",
+    "noNotificationItems": "Bildirishnoma yo‘q",
+    "tapToAddNotification": "Mavzu va vaqt qo‘shish uchun bosing",
+    "editBanner": "Bannerni tahrirlash",
+    "bannerTitlePlaceholder": "Banner sarlavhasi",
+    "bannerSubtitlePlaceholder": "Banner taglavhasi",
+    "donateTitle": "Ilova va dasturchini qo‘llab-quvvatlash",
+    "donateMessage": "Ilova va dasturchini qo‘llab-quvvatlamoqchi bo‘lsangiz, WhatsApp profilimdagi bio orqali karta raqamiga istalgan summada yordam berishingiz mumkin. Rahmat.",
+    "goForDonate": "Donate qilish",
+    "features": {
+      "dua": "Duo",
+      "donate": "Donate"
+    },
+    "banner": {
+      "1": {
+        "title": "Tasbih hisobini\nboshlang",
+        "subtitle": "Har kuni Allohni zikr qiling"
+      },
+      "2": {
+        "title": "Kunlik duo\neslatmasi",
+        "subtitle": "Zikr bilan bog‘liq qoling"
+      },
+      "3": {
+        "title": "Kunlik tasbeh tarixini\nkuzatib boring",
+        "subtitle": "Namozni unutmang"
+      }
+    },
+    "emptyFields": "Bo‘sh maydonlar",
+    "emptyFieldsMessage": "Iltimos, sarlavha va taglavhani kiriting."
+  },
+  "profile": {
+    "header": "Profil va sozlamalar",
+    "language": "Til",
+    "sound": "Ovoz",
+    "vibration": "Tebranish",
+    "supportTitle": "Ilova va dasturchini qo‘llab-quvvatlash",
+    "supportMessage": "Ilova va dasturchini qo‘llab-quvvatlamoqchi bo‘lsangiz, donate qilishingiz mumkin. Rahmat.",
+    "goDonate": "Donate qilish",
+    "clearHistory": "Barcha tarixni tozalash",
+    "clearHistoryTitle": "Barcha tarixni tozalash",
+    "clearHistoryMessage": "Tasbeh va statistika tarixi o‘chiriladi. Davom etasizmi?",
+    "langUz": "UZ",
+    "langEn": "EN",
+    "langRu": "RU"
+  },
+  "tasbeh": {
+    "enterDhikr": "Zikr kiriting",
+    "dhikrPlaceholder": "masalan Subhanalloh",
+    "enterCount": "Son kiriting",
+    "countPlaceholder": "masalan 100",
+    "enableSignal": "Signal yoqish",
+    "signalEvery": "Har nechta zikrda signal",
+    "last10": "Oxirgi 10 ta yozuv",
+    "start": "Boshlash",
+    "confirm": "Tasdiqlash",
+    "vibrate": "Tebranish",
+    "sound": "Ovoz",
+    "clear": "Tozalash"
+  },
+  "stats": {
+    "header": "Statistika",
+    "today": "Bugun",
+    "empty1": "Hali zikr statistikasi yo‘q.",
+    "empty2": "Tasbehni ochib, hisob uchun bosing."
+  },
+  "notifications": {
+    "enterDhikr": "Zikr kiriting",
+    "timePlaceholder": "SS:DD",
+    "repeat": "Takrorlash",
+    "maxItems": "Maksimal 10 ta element qo‘shildi",
+    "everyMin": "Har {{count}} daqiqa",
+    "interval1": "1 daq",
+    "interval4": "4 daq",
+    "interval10": "10 daq",
+    "interval30": "30 daq",
+    "interval60": "1 soat",
+    "reminderTitle": "Zikr eslatmasi"
+  },
+  "errors": {
+    "whatsapp": "WhatsApp yoki havolani ochib bo‘lmadi."
+  }
+}

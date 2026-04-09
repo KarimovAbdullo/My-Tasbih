@@ -1,0 +1,103 @@
+{
+  "common": {
+    "ok": "OK",
+    "cancel": "Cancel",
+    "clear": "Clear",
+    "confirm": "Confirm",
+    "sound": "Sound",
+    "vibration": "Vibration",
+    "title": "Title",
+    "subtitle": "Subtitle"
+  },
+  "tabs": {
+    "home": "Home",
+    "tasbeh": "Tasbeh",
+    "stats": "Stats",
+    "profile": "Profile"
+  },
+  "home": {
+    "changeMode": "Change Mode",
+    "classic": "Classic",
+    "pro": "Pro",
+    "notifications": "Notifications",
+    "noNotificationItems": "No notification items",
+    "tapToAddNotification": "Tap to add subject and time",
+    "editBanner": "Edit banner",
+    "bannerTitlePlaceholder": "Banner title",
+    "bannerSubtitlePlaceholder": "Banner subtitle",
+    "donateTitle": "Support app and developer",
+    "donateMessage": "If you would like to support the app and the developer, you can donate any amount to the card number in my WhatsApp profile bio. Thank you.",
+    "goForDonate": "Go for donate",
+    "features": {
+      "dua": "Dua",
+      "donate": "Donate"
+    },
+    "banner": {
+      "1": {
+        "title": "Start Tasbih\nTracking",
+        "subtitle": "Remember Allah every day"
+      },
+      "2": {
+        "title": "Daily Dua\nReminder",
+        "subtitle": "Stay connected with zikr"
+      },
+      "3": {
+        "title": "Keep track of your daily tasbih history",
+        "subtitle": "Never miss your salah"
+      }
+    },
+    "emptyFields": "Empty fields",
+    "emptyFieldsMessage": "Please enter both title and subtitle."
+  },
+  "profile": {
+    "header": "Profile & settings",
+    "language": "Language",
+    "sound": "Sound",
+    "vibration": "Vibration",
+    "supportTitle": "Support app and developer",
+    "supportMessage": "If you would like to support the app and the developer, you can donate. Thank you.",
+    "goDonate": "Go for donate",
+    "clearHistory": "Clear all history",
+    "clearHistoryTitle": "Clear all history",
+    "clearHistoryMessage": "Tasbeh and stats history will be deleted. Continue?",
+    "langUz": "UZ",
+    "langEn": "EN",
+    "langRu": "RU"
+  },
+  "tasbeh": {
+    "enterDhikr": "Enter dhikr",
+    "dhikrPlaceholder": "e.g. SubhanAllah",
+    "enterCount": "Enter count",
+    "countPlaceholder": "e.g. 100",
+    "enableSignal": "Enable signal",
+    "signalEvery": "Signal every (count)",
+    "last10": "Last 10 entries",
+    "start": "Start",
+    "confirm": "Confirm",
+    "vibrate": "Vibrate",
+    "sound": "Sound",
+    "clear": "Clear"
+  },
+  "stats": {
+    "header": "Stats",
+    "today": "Today",
+    "empty1": "No dhikr stats yet.",
+    "empty2": "Start tasbeh and tap to collect stats."
+  },
+  "notifications": {
+    "enterDhikr": "Enter dhikr",
+    "timePlaceholder": "HH:MM",
+    "repeat": "Repeat",
+    "maxItems": "Maximum 10 items added",
+    "everyMin": "Every {{count}} min",
+    "interval1": "1 min",
+    "interval4": "4 min",
+    "interval10": "10 min",
+    "interval30": "30 min",
+    "interval60": "1 hour",
+    "reminderTitle": "Dhikr reminder"
+  },
+  "errors": {
+    "whatsapp": "Could not open WhatsApp or the link."
+  }
+}
