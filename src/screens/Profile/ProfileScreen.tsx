@@ -15,6 +15,7 @@ import {
   View,
 } from "react-native";
 import i18n from "@/src/i18n";
+import { showInterstitialAd } from "@/src/services/interstitialAds";
 import {
   type AppLanguage,
   getAppSettings,
@@ -79,6 +80,7 @@ export default function ProfileScreen() {
         style: "destructive",
         onPress: async () => {
           await clearAllHistory();
+          await showInterstitialAd().catch(() => undefined);
         },
       },
     ]);

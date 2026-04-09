@@ -1,4 +1,7 @@
 {
+  "react-native-google-mobile-ads": {
+    "android_app_id": "ca-app-pub-4216862763820451~3101223558"
+  },
   "expo": {
     "name": "My Tasbih",
     "slug": "MBro",

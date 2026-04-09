@@ -1,4 +1,5 @@
 import { syncI18nWithStoredLanguage } from "@/src/i18n";
+import { preloadInterstitialAd } from "@/src/services/interstitialAds";
 import { useColorScheme } from "@/hooks/use-color-scheme";
 import {
   DarkTheme,
@@ -6,6 +7,7 @@ import {
   ThemeProvider,
 } from "@react-navigation/native";
 import * as Notifications from "expo-notifications";
+import mobileAds from "react-native-google-mobile-ads";
 import { Stack } from "expo-router";
 import { StatusBar } from "expo-status-bar";
 import { useEffect } from "react";
@@ -26,6 +28,15 @@ export default function RootLayout() {
 
   useEffect(() => {
     void syncI18nWithStoredLanguage();
+  }, []);
+
+  useEffect(() => {
+    mobileAds()
+      .initialize()
+      .then(() => {
+        preloadInterstitialAd();
+      })
+      .catch(() => undefined);
   }, []);
 
   useEffect(() => {

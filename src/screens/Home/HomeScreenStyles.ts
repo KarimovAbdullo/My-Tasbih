@@ -198,7 +198,7 @@ export const styles = StyleSheet.create({
   },
   featureText: {
     color: "#FFFFFF",
-    fontSize: 24,
+    fontSize: 18,
     fontWeight: "600",
   },
   modeSwitchRow: {
@@ -206,14 +206,13 @@ export const styles = StyleSheet.create({
     alignItems: "center",
     justifyContent: "space-between",
     width: "100%",
-    paddingHorizontal: 2,
     marginTop: 2,
     gap: 4,
   },
   modeSideLabel: {
     flex: 1,
     color: "rgba(255,255,255,0.55)",
-    fontSize: 11,
+    fontSize: 8,
     fontWeight: "700",
     textTransform: "uppercase",
   },
@@ -270,7 +269,7 @@ export const styles = StyleSheet.create({
   },
   classicModeTitle: {
     color: "#FFFFFF",
-    fontSize: 18,
+    fontSize: 12,
     fontWeight: "700",
   },
   classicTapArea: {

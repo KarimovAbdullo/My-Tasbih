@@ -10,7 +10,7 @@ export const styles = StyleSheet.create({
     flex: 1,
     backgroundColor: "#020B22",
     padding: 20,
-    paddingTop: 50,
+    paddingTop: 30,
   },
 
   scroll: {
@@ -50,6 +50,28 @@ export const styles = StyleSheet.create({
     borderRadius: 10,
     marginTop: 8,
   },
+  itemRow: {
+    flexDirection: "row",
+    alignItems: "center",
+    gap: 8,
+    marginTop: 8,
+  },
+  itemSelectBtn: {
+    flex: 1,
+    backgroundColor: "#0B1C3C",
+    padding: 12,
+    borderRadius: 10,
+  },
+  itemRemoveBtn: {
+    width: 40,
+    height: 40,
+    borderRadius: 10,
+    backgroundColor: "rgba(255,255,255,0.08)",
+    borderWidth: 1,
+    borderColor: "rgba(255,255,255,0.16)",
+    alignItems: "center",
+    justifyContent: "center",
+  },
 
   itemText: {
     color: "#FFF",
@@ -61,6 +83,9 @@ export const styles = StyleSheet.create({
     padding: 16,
     borderRadius: 14,
     alignItems: "center",
+  },
+  buttonDisabled: {
+    opacity: 0.45,
   },
 
   buttonText: {
@@ -144,5 +169,34 @@ export const styles = StyleSheet.create({
     bottom: 0,
     backgroundColor: "#000",
     zIndex: 999,
+  },
+  centerModalBackdrop: {
+    flex: 1,
+    backgroundColor: "rgba(0,0,0,0.45)",
+    alignItems: "center",
+    justifyContent: "flex-start",
+    paddingHorizontal: 24,
+    paddingTop: 72,
+  },
+  centerModalCard: {
+    width: "100%",
+    maxWidth: 360,
+    borderRadius: 14,
+    backgroundColor: "#0B1C3C",
+    borderWidth: 1,
+    borderColor: "rgba(255,255,255,0.2)",
+    padding: 14,
+  },
+  centerModalTitle: {
+    color: "#FFF",
+    fontSize: 16,
+    fontWeight: "700",
+    textAlign: "center",
+    marginBottom: 8,
+  },
+  signalCountInput: {
+    backgroundColor: "#FFFFFF",
+    color: "#000000",
+    marginTop: 8,
   },
 });

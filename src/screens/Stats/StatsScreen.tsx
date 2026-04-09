@@ -1,4 +1,5 @@
 import { formatStatsDayLabel } from "@/src/i18n/formatStatsDay";
+import { showInterstitialAd } from "@/src/services/interstitialAds";
 import { Ionicons } from "@expo/vector-icons";
 import { useFocusEffect } from "@react-navigation/native";
 import { StatusBar } from "expo-status-bar";
@@ -49,6 +50,7 @@ export default function StatsScreen() {
       };
 
       loadStats();
+      showInterstitialAd().catch(() => undefined);
 
       return () => {
         mounted = false;

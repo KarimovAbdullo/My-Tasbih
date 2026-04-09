@@ -80,8 +80,11 @@ function mergeBannerItems(
 }
 
 const secondaryFeatureItems = [
-  { id: "dua", labelKey: "home.features.dua", icon: "hands-pray" as const },
-  { id: "donate", labelKey: "home.features.donate", icon: "wallet-giftcard" as const },
+  {
+    id: "donate",
+    labelKey: "home.features.donate",
+    icon: "wallet-giftcard" as const,
+  },
 ] as const;
 
 export default function HomeScreen() {
@@ -95,7 +98,9 @@ export default function HomeScreen() {
   const { width } = useWindowDimensions();
   const [currentBanner, setCurrentBanner] = useState(0);
   const [donateModalVisible, setDonateModalVisible] = useState(false);
-  const [banners, setBanners] = useState<BannerItem[]>(() => mergeBannerItems({}, t));
+  const [banners, setBanners] = useState<BannerItem[]>(() =>
+    mergeBannerItems({}, t),
+  );
   const [bannerEditVisible, setBannerEditVisible] = useState(false);
   const [editingBannerId, setEditingBannerId] = useState<string | null>(null);
   const [editBannerTitle, setEditBannerTitle] = useState("");
@@ -255,7 +260,9 @@ export default function HomeScreen() {
                     classicVibrateOn ? "#00BFA6" : "rgba(255,255,255,0.55)"
                   }
                 />
-                <Text style={styles.classicVibrateLabel}>{t("common.vibration")}</Text>
+                <Text style={styles.classicVibrateLabel}>
+                  {t("common.vibration")}
+                </Text>
               </View>
               <Switch
                 value={classicVibrateOn}
@@ -375,12 +382,16 @@ export default function HomeScreen() {
                         color="#FFFFFF"
                       />
                     )}
-                    <Text style={styles.featureText}>{t(feature.labelKey)}</Text>
+                    <Text style={styles.featureText}>
+                      {t(feature.labelKey)}
+                    </Text>
                   </Pressable>
                 ))}
               </View>
 
-              <Text style={styles.notificationsTitle}>{t("home.notifications")}</Text>
+              <Text style={styles.notificationsTitle}>
+                {t("home.notifications")}
+              </Text>
 
               <Pressable
                 style={styles.notificationsCard}
@@ -485,7 +496,9 @@ export default function HomeScreen() {
             <Text style={styles.modalText}>{t("home.donateMessage")}</Text>
             <View style={styles.modalActions}>
               <Pressable style={styles.modalPrimaryBtn} onPress={goForDonate}>
-                <Text style={styles.modalPrimaryText}>{t("home.goForDonate")}</Text>
+                <Text style={styles.modalPrimaryText}>
+                  {t("home.goForDonate")}
+                </Text>
               </Pressable>
               <Pressable
                 style={styles.modalCancelBtn}

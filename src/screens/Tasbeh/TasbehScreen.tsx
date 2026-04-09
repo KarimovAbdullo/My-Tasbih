@@ -223,13 +223,14 @@
 
 import AnimatedNumber from "@/src/componetns/Animation/AnimatedNumber";
 import { useTabBarVisibility } from "@/src/contexts/TabBarVisibilityContext";
+import { showInterstitialAd } from "@/src/services/interstitialAds";
 import { Ionicons } from "@expo/vector-icons";
 import AsyncStorage from "@react-native-async-storage/async-storage";
 import { useFocusEffect } from "@react-navigation/native";
 import { useTranslation } from "react-i18next";
 import { Audio } from "expo-av";
 import * as Haptics from "expo-haptics";
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import {
   Animated,
   Modal,
@@ -250,8 +251,6 @@ import { styles } from "./styles";
 type TasbehItem = {
   text: string;
   count: number;
-  signalEnabled: boolean;
-  signalEvery?: number;
 };
 
 const STORAGE_KEY = "tasbeh_items";
@@ -260,13 +259,14 @@ export default function TasbehScreen() {
   const { t } = useTranslation();
   const [modalVisible, setModalVisible] = useState(true);
   const [vibrateOn, setVibrateOn] = useState(false);
-  const [soundOn, setSoundOn] = useState(true);
+  const [soundOn, setSoundOn] = useState(false);
   const [hideMode, setHideMode] = useState(false);
+  const [soundConfigVisible, setSoundConfigVisible] = useState(false);
+  const [signalModeSetCount, setSignalModeSetCount] = useState(false);
+  const [signalSetCount, setSignalSetCount] = useState("");
 
   const [text, setText] = useState("");
   const [count, setCount] = useState("");
-  const [signalEnabled, setSignalEnabled] = useState(false);
-  const [signalEvery, setSignalEvery] = useState("");
 
   const [items, setItems] = useState<TasbehItem[]>([]);
   const [activeItem, setActiveItem] = useState<TasbehItem | null>(null);
@@ -274,7 +274,8 @@ export default function TasbehScreen() {
   const [currentCount, setCurrentCount] = useState(0);
 
   const animatedValue = useRef(new Animated.Value(0)).current;
-  const soundRef = useRef<Audio.Sound | null>(null);
+  const tapSoundRef = useRef<Audio.Sound | null>(null);
+  const signalSoundRef = useRef<Audio.Sound | null>(null);
 
   useEffect(() => {
     loadItems();
@@ -285,7 +286,6 @@ export default function TasbehScreen() {
     useCallback(() => {
       const syncSettings = async () => {
         const settings = await getAppSettings();
-        setSoundOn(settings.soundEnabled);
         setVibrateOn(settings.vibrationEnabled);
       };
 
@@ -294,21 +294,33 @@ export default function TasbehScreen() {
   );
 
   const loadSound = async () => {
-    const { sound } = await Audio.Sound.createAsync(
+    const { sound: tapSound } = await Audio.Sound.createAsync(
       require("../../../assets/short1.mp3"),
     );
-    soundRef.current = sound;
+    const { sound: signalSound } = await Audio.Sound.createAsync(
+      require("../../../assets/short1.mp3"),
+    );
+    tapSoundRef.current = tapSound;
+    signalSoundRef.current = signalSound;
+  };
+
+  const playTapSound = async () => {
+    if (!soundOn) return;
+    await tapSoundRef.current?.replayAsync();
   };
 
   const triggerSignal = async () => {
-    // 🔊 SOUND
-    if (soundOn) {
-      await soundRef.current?.replayAsync();
-    }
+    await signalSoundRef.current?.replayAsync();
 
-    // 📳 HAPTIC (doim ishlaydi yoki xohlasang alohida control qilamiz)
     Haptics.notificationAsync(Haptics.NotificationFeedbackType.Success);
   };
+
+  useEffect(() => {
+    return () => {
+      tapSoundRef.current?.unloadAsync().catch(() => undefined);
+      signalSoundRef.current?.unloadAsync().catch(() => undefined);
+    };
+  }, []);
 
   const loadItems = async () => {
     const data = await AsyncStorage.getItem(STORAGE_KEY);
@@ -319,12 +331,21 @@ export default function TasbehScreen() {
     await AsyncStorage.setItem(STORAGE_KEY, JSON.stringify(newItems));
   };
 
+  const parsedCount = Number(count);
+  const parsedSignalSetCount = Number(signalSetCount);
+  const isStartDisabled = useMemo(() => {
+    const textValid = text.trim().length > 0;
+    const countValid = Number.isFinite(parsedCount) && parsedCount > 0;
+
+    return !(textValid && countValid);
+  }, [parsedCount, text]);
+
   const handleStart = async () => {
+    if (isStartDisabled) return;
+
     const newItem: TasbehItem = {
-      text,
-      count: Number(count),
-      signalEnabled,
-      signalEvery: signalEnabled ? Number(signalEvery) : undefined,
+      text: text.trim(),
+      count: parsedCount,
     };
 
     let updated = [newItem, ...items];
@@ -342,14 +363,18 @@ export default function TasbehScreen() {
   const resetForm = () => {
     setText("");
     setCount("");
-    setSignalEnabled(false);
-    setSignalEvery("");
   };
 
   const handleSelectItem = (item: TasbehItem) => {
     setActiveItem(item);
     setCurrentCount(0);
     setModalVisible(false);
+  };
+
+  const handleRemoveItem = async (indexToRemove: number) => {
+    const updated = items.filter((_, index) => index !== indexToRemove);
+    setItems(updated);
+    await saveItems(updated);
   };
 
   const animateNumber = () => {
@@ -374,13 +399,16 @@ export default function TasbehScreen() {
         Vibration.vibrate(50);
       }
 
-      // 🔔 signal logic
-      if (
-        activeItem.signalEnabled &&
-        activeItem.signalEvery &&
-        next % activeItem.signalEvery === 0
-      ) {
-        triggerSignal();
+      if (soundOn) {
+        if (!signalModeSetCount) {
+          playTapSound().catch(() => undefined);
+        } else if (
+          Number.isFinite(parsedSignalSetCount) &&
+          parsedSignalSetCount > 0 &&
+          next % parsedSignalSetCount === 0
+        ) {
+          triggerSignal();
+        }
       }
 
       addDhikrPress(activeItem.text).catch(() => undefined);
@@ -395,6 +423,11 @@ export default function TasbehScreen() {
 
   const handleClose = () => {
     setModalVisible(false);
+  };
+
+  const handleClearCount = () => {
+    setCurrentCount(0);
+    showInterstitialAd().catch(() => undefined);
   };
   const { setTasbehTabHidden } = useTabBarVisibility();
 
@@ -415,7 +448,10 @@ export default function TasbehScreen() {
               <Ionicons name="close" size={24} color="#FFFFFF" />
             </TouchableOpacity>
           ) : null}
-          <ScrollView contentContainerStyle={styles.scroll}>
+          <ScrollView
+            contentContainerStyle={styles.scroll}
+            showsVerticalScrollIndicator={false}
+          >
             <Text style={styles.label}>{t("tasbeh.enterDhikr")}</Text>
             <TextInput
               value={text}
@@ -435,38 +471,32 @@ export default function TasbehScreen() {
               placeholderTextColor="#888"
             />
 
-            <View style={styles.switchRow}>
-              <Text style={styles.label}>{t("tasbeh.enableSignal")}</Text>
-              <Switch value={signalEnabled} onValueChange={setSignalEnabled} />
-            </View>
-
-            {signalEnabled && (
-              <>
-                <Text style={styles.label}>{t("tasbeh.signalEvery")}</Text>
-                <TextInput
-                  value={signalEvery}
-                  onChangeText={setSignalEvery}
-                  style={styles.input}
-                  keyboardType="numeric"
-                />
-              </>
-            )}
-
             <Text style={styles.subTitle}>{t("tasbeh.last10")}</Text>
 
             {items.map((item, index) => (
-              <TouchableOpacity
-                key={index}
-                style={styles.item}
-                onPress={() => handleSelectItem(item)}
-              >
-                <Text style={styles.itemText}>
-                  {item.text} ({item.count}) {item.signalEnabled ? "🔔" : ""}
-                </Text>
-              </TouchableOpacity>
+              <View key={index} style={styles.itemRow}>
+                <TouchableOpacity
+                  style={styles.itemSelectBtn}
+                  onPress={() => handleSelectItem(item)}
+                >
+                  <Text style={styles.itemText}>
+                    {item.text} ({item.count})
+                  </Text>
+                </TouchableOpacity>
+                <TouchableOpacity
+                  style={styles.itemRemoveBtn}
+                  onPress={() => handleRemoveItem(index)}
+                >
+                  <Ionicons name="trash-outline" size={18} color="#FF7B7B" />
+                </TouchableOpacity>
+              </View>
             ))}
 
-            <TouchableOpacity style={styles.button} onPress={handleStart}>
+            <TouchableOpacity
+              style={[styles.button, isStartDisabled && styles.buttonDisabled]}
+              onPress={handleStart}
+              disabled={isStartDisabled}
+            >
               <Text style={styles.buttonText}>{t("tasbeh.start")}</Text>
             </TouchableOpacity>
           </ScrollView>
@@ -498,7 +528,7 @@ export default function TasbehScreen() {
             )}
             {hideMode ? null : (
               <TouchableOpacity
-                onPress={() => setSoundOn((prev) => !prev)}
+                onPress={() => setSoundConfigVisible(true)}
                 style={styles.vibrateBtn}
               >
                 <Ionicons
@@ -523,7 +553,7 @@ export default function TasbehScreen() {
 
             {hideMode ? null : (
               <TouchableOpacity
-                onPress={() => setCurrentCount(0)}
+                onPress={handleClearCount}
                 style={styles.clearBtn}
               >
                 <Text style={styles.clearText}>{t("tasbeh.clear")}</Text>
@@ -547,6 +577,63 @@ export default function TasbehScreen() {
           )}
         </SafeAreaView>
       )}
+      <Modal
+        visible={soundConfigVisible}
+        transparent
+        animationType="fade"
+        onRequestClose={() => setSoundConfigVisible(false)}
+      >
+        <View style={styles.centerModalBackdrop}>
+          <View style={styles.centerModalCard}>
+            <Text style={styles.centerModalTitle}>{t("tasbeh.sound")}</Text>
+            <View style={styles.switchRow}>
+              <Text style={styles.label}>Sound ON</Text>
+              <Switch
+                value={soundOn}
+                onValueChange={(value) => {
+                  setSoundOn(value);
+                  setSignalModeSetCount(false);
+                  setSignalSetCount("");
+                }}
+              />
+            </View>
+            {soundOn ? (
+              <>
+                <View style={styles.switchRow}>
+                  <Text style={styles.label}>
+                    {signalModeSetCount ? "Set count" : "Any count"}
+                  </Text>
+                  <Switch
+                    value={signalModeSetCount}
+                    onValueChange={(value) => {
+                      setSignalModeSetCount(value);
+                      if (!value) {
+                        setSignalSetCount("");
+                      }
+                    }}
+                  />
+                </View>
+                {signalModeSetCount ? (
+                  <TextInput
+                    value={signalSetCount}
+                    onChangeText={setSignalSetCount}
+                    style={[styles.input, styles.signalCountInput]}
+                    keyboardType="numeric"
+                    placeholder="10"
+                    placeholderTextColor="#888"
+                  />
+                ) : null}
+              </>
+            ) : null}
+            <TouchableOpacity
+              style={styles.button}
+              onPress={() => setSoundConfigVisible(false)}
+            >
+              <Text style={styles.buttonText}>{t("common.ok")}</Text>
+            </TouchableOpacity>
+          </View>
+        </View>
+      </Modal>
     </View>
   );
 }
